@@ -9,6 +9,7 @@
   <!-- Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <!-- Thư viện vẽ biểu đồ Chart.js và hiển thị số liệu -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
   <style>
@@ -317,6 +318,10 @@
           </div>
           <div class="menu-item" onclick="switchView('view-10', this)">
             <div class="d-flex align-items-center"><span class="menu-badge">10</span>Sản phẩm OCOP</div>
+            <i class="bi bi-chevron-right small text-muted"></i>
+          </div>
+          <div class="menu-item" onclick="switchView('view-11', this)">
+            <div class="d-flex align-items-center"><span class="menu-badge">11</span>Thiết chế văn hóa, thể thao</div>
             <i class="bi bi-chevron-right small text-muted"></i>
           </div>
         </div>
@@ -703,13 +708,55 @@
               </div>
             </div>
 
+            <!-- 11. THIẾT CHẾ VĂN HÓA, THỂ THAO CƠ SỞ -->
+            <div class="col-xl-8 col-md-12">
+              <div class="summary-card">
+                <div class="summary-card-header" style="color: #be185d;">
+                  <span><i class="bi bi-bank2 me-1"></i> 11. HỆ THỐNG THIẾT CHẾ VĂN HÓA, THỂ THAO CƠ SỞ</span>
+                  <button class="btn-view-link" onclick="switchView('view-11')" title="Xem chi tiết Mục 11"><i class="bi bi-box-arrow-up-right"></i></button>
+                </div>
+                <div class="summary-card-body">
+                  <div class="row g-2 mb-2 text-center">
+                    <div class="col-3">
+                      <div class="stat-mini-pill" style="background-color: #fdf2f8; border: 1px solid #fbcfe8;">
+                        <span style="color: #be185d; font-size: 10px;">Tổng công trình</span>
+                        <strong class="fs-6" style="color: #be185d;">24</strong>
+                      </div>
+                    </div>
+                    <div class="col-3">
+                      <div class="stat-mini-pill" style="background-color: #ecfdf5; border: 1px solid #a7f3d0;">
+                        <span class="text-success" style="font-size: 10px;">Đang hoạt động</span>
+                        <strong class="text-success fs-6">24 <span style="font-size: 9px;">(100%)</span></strong>
+                      </div>
+                    </div>
+                    <div class="col-3">
+                      <div class="stat-mini-pill" style="background-color: #eff6ff; border: 1px solid #bfdbfe;">
+                        <span class="text-primary" style="font-size: 10px;">Cấp xã / Ấp</span>
+                        <strong class="text-primary fs-6">12 / 12</strong>
+                      </div>
+                    </div>
+                    <div class="col-3">
+                      <div class="stat-mini-pill bg-light border">
+                        <span class="text-muted" style="font-size: 10px;">Tổng DT đất</span>
+                        <strong class="text-dark fs-6">18.082 <span style="font-size: 9px;">m²</span></strong>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="small text-muted border-top pt-2 d-flex justify-content-between flex-wrap gap-1">
+                    <span>Cấp xã đạt chuẩn: <strong class="text-success">5/5 loại hình (12 công trình)</strong> • Cơ sở ấp: <strong>12 công trình</strong></span>
+                    <span class="badge bg-success-subtle text-success border border-success-subtle">Công văn 199/UBND-VHXH</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
           </div>
 
         </div>
 
         <!-- ==================== MỤC 1: GIỚI THIỆU TỔNG QUAN ==================== -->
       <!-- ==================== MỤC 1: GIỚI THIỆU TỔNG QUAN XÃ TÂN LONG HỘI ==================== -->
-        <div id="view-1" class="dashboard-panel active">
+        <div id="view-1" class="dashboard-panel">
           <div class="dashboard-head-bar shadow-sm">
             <div class="fw-bold"><i class="bi bi-info-circle-fill me-2"></i>1. GIỚI THIỆU TỔNG QUAN XÃ TÂN LONG HỘI</div>
             <button class="btn btn-sm btn-light py-0 px-2 fw-semibold" onclick="showHomeDashboard()"><i class="bi bi-house-door"></i> Về trang chủ</button>
@@ -3719,6 +3766,518 @@
                   }
                 }, 300);
               })();
+            </script>
+
+          </div>
+        </div>
+
+
+        <!-- ==================== MỤC 11: THIẾT CHẾ VĂN HÓA, THỂ THAO CƠ SỞ ==================== -->
+        <div id="view-11" class="dashboard-panel">
+          <div class="dashboard-head-bar shadow-sm">
+            <div class="fw-bold"><i class="bi bi-bank2 me-2"></i>11. THỐNG KÊ THỰC TRẠNG HỆ THỐNG THIẾT CHẾ VĂN HÓA, THỂ THAO CƠ SỞ NĂM 2026</div>
+            <div>
+              <button class="btn btn-sm btn-success py-0 px-2 fw-semibold me-1" onclick="exportTableToExcel('tableThietChe11', 'Thong_Ke_Thiet_Che_VHTT_Tan_Long_Hoi')"><i class="bi bi-file-earmark-excel"></i> Xuất Excel</button>
+              <button class="btn btn-sm btn-light py-0 px-2 fw-semibold" onclick="showHomeDashboard()"><i class="bi bi-house-door"></i> Về trang chủ</button>
+            </div>
+          </div>
+          <div class="dashboard-card-body shadow-sm">
+
+            <style>
+              .tc-kpi-card {
+                border-radius: 14px;
+                padding: 16px 18px;
+                height: 100%;
+                position: relative;
+                overflow: hidden;
+                border: 1px solid rgba(0,0,0,0.06);
+                box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+                transition: transform 0.2s ease, box-shadow 0.2s ease;
+              }
+              .tc-kpi-card:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+              }
+              .tc-kpi-icon {
+                width: 44px;
+                height: 44px;
+                border-radius: 12px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 20px;
+                color: #fff;
+                margin-bottom: 10px;
+              }
+              .tc-bg-icon {
+                position: absolute;
+                right: 12px;
+                bottom: 8px;
+                font-size: 48px;
+                opacity: 0.12;
+                pointer-events: none;
+              }
+              .tc-table thead th {
+                font-size: 11.5px;
+                vertical-align: middle;
+                text-align: center;
+                background-color: #f1f5f9;
+                color: #1e293b;
+              }
+              .tc-table tbody td {
+                font-size: 12.5px;
+              }
+            </style>
+
+            <!-- Tiêu đề & Căn cứ văn bản -->
+            <div class="d-flex justify-content-between align-items-center flex-wrap mb-3 gap-2">
+              <div>
+                <div class="small fw-bold text-uppercase" style="color: #be185d; letter-spacing: 0.5px;">BÁO CÁO THỐNG KÊ THỰC TRẠNG NĂM 2026</div>
+                <h4 class="fw-bold text-dark mb-0">HỆ THỐNG THIẾT CHẾ VĂN HÓA, THỂ THAO CƠ SỞ XÃ TÂN LONG HỘI</h4>
+                <div class="text-muted small fst-italic">Kèm theo Công văn số 199/UBND-VHXH ngày 15/12/2026 của Chủ tịch UBND xã Tân Long Hội</div>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-success-subtle text-success border border-success px-3 py-2 rounded-pill fw-semibold">
+                  <i class="bi bi-check-circle-fill me-1"></i>100% Đang hoạt động
+                </span>
+              </div>
+            </div>
+
+            <!-- HÀNG 1: 4 THẺ KPI NỔI BẬT -->
+            <div class="row g-3 mb-4">
+              <!-- KPI 1: Tổng số thiết chế -->
+              <div class="col-xl-3 col-sm-6">
+                <div class="tc-kpi-card" style="background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 100%); border-color: #fbcfe8;">
+                  <div class="tc-kpi-icon" style="background-color: #db2777;">
+                    <i class="bi bi-buildings-fill"></i>
+                  </div>
+                  <div class="text-muted small fw-bold text-uppercase" style="font-size: 11px;">Tổng số thiết chế hiện có</div>
+                  <div class="fs-2 fw-bold my-1" style="color: #be185d; line-height: 1.1;">24 <span class="fs-6 fw-normal text-muted">công trình</span></div>
+                  <div class="small text-secondary"><span class="badge bg-white text-dark border">12 cấp xã</span> <span class="badge bg-white text-dark border">12 cấp ấp</span></div>
+                  <i class="bi bi-buildings tc-bg-icon" style="color: #db2777;"></i>
+                </div>
+              </div>
+
+              <!-- KPI 2: Đang hoạt động -->
+              <div class="col-xl-3 col-sm-6">
+                <div class="tc-kpi-card" style="background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); border-color: #bbf7d0;">
+                  <div class="tc-kpi-icon" style="background-color: #16a34a;">
+                    <i class="bi bi-activity"></i>
+                  </div>
+                  <div class="text-muted small fw-bold text-uppercase" style="font-size: 11px;">Tình trạng hoạt động</div>
+                  <div class="fs-2 fw-bold text-success my-1" style="line-height: 1.1;">24 / 24 <span class="fs-6 fw-normal text-muted">(100%)</span></div>
+                  <div class="small text-success fw-semibold"><i class="bi bi-check2-all me-1"></i>0 công trình ngừng hoạt động</div>
+                  <i class="bi bi-check-circle tc-bg-icon text-success"></i>
+                </div>
+              </div>
+
+              <!-- KPI 3: Đạt chuẩn cấp xã -->
+              <div class="col-xl-3 col-sm-6">
+                <div class="tc-kpi-card" style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-color: #bfdbfe;">
+                  <div class="tc-kpi-icon" style="background-color: #2563eb;">
+                    <i class="bi bi-award-fill"></i>
+                  </div>
+                  <div class="text-muted small fw-bold text-uppercase" style="font-size: 11px;">Thiết chế đạt chuẩn (Cấp xã)</div>
+                  <div class="fs-2 fw-bold text-primary my-1" style="line-height: 1.1;">12 / 12 <span class="fs-6 fw-normal text-muted">(100%)</span></div>
+                  <div class="small text-primary fw-semibold"><i class="bi bi-star-fill me-1"></i>Đạt chuẩn 5/5 nhóm loại hình</div>
+                  <i class="bi bi-award tc-bg-icon text-primary"></i>
+                </div>
+              </div>
+
+              <!-- KPI 4: Tổng diện tích đất sử dụng -->
+              <div class="col-xl-3 col-sm-6">
+                <div class="tc-kpi-card" style="background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border-color: #fde68a;">
+                  <div class="tc-kpi-icon" style="background-color: #d97706;">
+                    <i class="bi bi-aspect-ratio-fill"></i>
+                  </div>
+                  <div class="text-muted small fw-bold text-uppercase" style="font-size: 11px;">Tổng diện tích đất sử dụng</div>
+                  <div class="fs-2 fw-bold my-1" style="color: #b45309; line-height: 1.1;">18.082 <span class="fs-6 fw-normal text-muted">m²</span></div>
+                  <div class="small text-muted">Cấp xã: <strong>12.831 m²</strong> • Ấp: <strong>5.249 m²</strong></div>
+                  <i class="bi bi-map tc-bg-icon" style="color: #d97706;"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- HÀNG 2: BIỂU ĐỒ TRỰC QUAN -->
+            <div class="row g-3 mb-4">
+              <!-- Biểu đồ 1: Cơ cấu thiết chế cấp xã vs cấp ấp -->
+              <div class="col-lg-4 col-md-6">
+                <div class="p-3 border rounded-3 bg-white shadow-sm h-100 text-center">
+                  <div class="text-uppercase small fw-bold text-primary mb-1" style="font-size: 11px;">CƠ CẤU PHÂN CẤP</div>
+                  <div class="fw-bold fs-6 text-dark mb-2">TỶ TRỌNG CÔNG TRÌNH XÃ & ẤP</div>
+                  <div style="height: 200px; position: relative;" class="d-flex align-items-center justify-content-center">
+                    <canvas id="chartThietCheDonut"></canvas>
+                    <div class="position-absolute text-center" style="pointer-events: none;">
+                      <div class="small text-muted" style="font-size: 10px;">TỔNG CỘNG</div>
+                      <div class="fw-bold fs-4 text-dark">24</div>
+                    </div>
+                  </div>
+                  <div class="mt-2 small text-muted d-flex justify-content-center gap-3">
+                    <span><span style="color: #db2777;">●</span> Cấp xã: <strong>12 (50%)</strong></span>
+                    <span><span style="color: #0284c7;">●</span> Cấp ấp: <strong>12 (50%)</strong></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Biểu đồ 2: Số lượng công trình theo từng loại hình -->
+              <div class="col-lg-8 col-md-6">
+                <div class="p-3 border rounded-3 bg-white shadow-sm h-100">
+                  <div class="d-flex justify-content-between align-items-center mb-1">
+                    <div class="text-uppercase small fw-bold text-primary" style="font-size: 11px;">CHI TIẾT LOẠI HÌNH</div>
+                    <span class="badge bg-light text-dark border">8 nhóm đang có công trình</span>
+                  </div>
+                  <div class="fw-bold fs-6 text-dark mb-2">SỐ LƯỢNG CÔNG TRÌNH THEO TỪNG LOẠI THIẾT CHẾ</div>
+                  <div style="height: 225px;">
+                    <canvas id="chartThietCheBar"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- HÀNG 3: BẢNG THỐNG KÊ CHI TIẾT THEO MẪU CÔNG VĂN 199/UBND-VHXH -->
+            <div class="border rounded-3 bg-white shadow-sm p-3">
+              <div class="d-flex justify-content-between align-items-center flex-wrap mb-3 gap-2">
+                <div>
+                  <div class="text-uppercase small fw-bold text-primary" style="font-size: 11px;">BẢNG SỐ LIỆU CHI TIẾT</div>
+                  <div class="fw-bold fs-6 text-dark">THỰC TRẠNG HỆ THỐNG THIẾT CHẾ VĂN HÓA, THỂ THAO CƠ SỞ NĂM 2026</div>
+                </div>
+                <div class="d-flex gap-2">
+                  <select id="filterCapThietChe" class="form-select form-select-sm" onchange="filterThietCheTable()">
+                    <option value="all" selected>Tất cả cấp quản lý (I & II)</option>
+                    <option value="xa">I. Thiết chế cấp xã</option>
+                    <option value="ap">II. Thiết chế ấp, khóm, khu</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table id="tableThietChe11" class="table table-bordered table-hover table-sm tc-table align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th rowspan="2" style="width: 4%;">TT</th>
+                      <th rowspan="2" style="width: 32%;" class="text-start">Loại thiết chế</th>
+                      <th rowspan="2" style="width: 8%;">Đơn vị tính</th>
+                      <th rowspan="2" style="width: 8%;">Số lượng hiện có</th>
+                      <th colspan="2">Tình trạng hoạt động</th>
+                      <th colspan="4">Chất lượng, hiện trạng</th>
+                      <th rowspan="2" style="width: 12%;">Diện tích đất sử dụng</th>
+                      <th rowspan="2" style="width: 8%;">Diện tích công trình</th>
+                      <th rowspan="2" style="width: 8%;">Ghi chú</th>
+                    </tr>
+                    <tr>
+                      <th style="width: 6%;">Đang hoạt động</th>
+                      <th style="width: 6%;">Không hoạt động</th>
+                      <th style="width: 6%;">Đạt chuẩn</th>
+                      <th style="width: 6%;">Chưa đạt chuẩn</th>
+                      <th style="width: 6%;">Xuống cấp, hư hỏng</th>
+                      <th style="width: 6%;">Chưa đầu tư</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- NHÓM I: CẤP XÃ -->
+                    <tr class="table-primary fw-bold row-cap-xa">
+                      <td class="text-center">I</td>
+                      <td colspan="12" class="text-primary">THIẾT CHẾ VĂN HÓA, THỂ THAO CẤP XÃ (Tổng: 12 công trình)</td>
+                    </tr>
+                    <tr class="row-cap-xa">
+                      <td class="text-center fw-bold">1</td>
+                      <td class="fw-semibold">Trung tâm Văn hóa - Thể thao cấp xã</td>
+                      <td class="text-center">Công trình</td>
+                      <td class="text-center fw-bold text-primary">01</td>
+                      <td class="text-center text-success fw-bold"><i class="bi bi-check-lg"></i></td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-primary fw-bold"><i class="bi bi-check-lg"></i></td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-end fw-semibold">3.900 m²</td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-muted">—</td>
+                    </tr>
+                    <tr class="row-cap-xa">
+                      <td class="text-center fw-bold">2</td>
+                      <td class="fw-semibold">Phòng chức năng của Trung tâm Văn hóa - Thể thao cấp xã</td>
+                      <td class="text-center">Công trình</td>
+                      <td class="text-center fw-bold text-primary">05</td>
+                      <td class="text-center text-success fw-bold"><i class="bi bi-check-lg"></i></td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-primary fw-bold"><i class="bi bi-check-lg"></i></td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-end fw-semibold">32 m²</td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-muted">—</td>
+                    </tr>
+                    <tr class="row-cap-xa">
+                      <td class="text-center fw-bold">3</td>
+                      <td class="fw-semibold">Sân vận động / sân tập luyện thể thao cấp xã</td>
+                      <td class="text-center">Công trình</td>
+                      <td class="text-center fw-bold text-primary">03</td>
+                      <td class="text-center text-success fw-bold"><i class="bi bi-check-lg"></i></td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-primary fw-bold"><i class="bi bi-check-lg"></i></td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-end fw-semibold">8.489,212 m²</td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-muted">—</td>
+                    </tr>
+                    <tr class="row-cap-xa">
+                      <td class="text-center fw-bold">4</td>
+                      <td class="fw-semibold">Công trình văn hóa, thể thao khác cấp xã (hồ bơi, bể bơi, nhà tập luyện đa năng,...)</td>
+                      <td class="text-center">Công trình</td>
+                      <td class="text-center fw-bold text-primary">02</td>
+                      <td class="text-center text-success fw-bold"><i class="bi bi-check-lg"></i></td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-primary fw-bold"><i class="bi bi-check-lg"></i></td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-end fw-semibold">410 m²</td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-muted">—</td>
+                    </tr>
+                    <tr class="row-cap-xa">
+                      <td class="text-center fw-bold">5</td>
+                      <td class="fw-semibold">Thư viện công cộng cấp xã</td>
+                      <td class="text-center">Công trình</td>
+                      <td class="text-center fw-bold text-primary">01</td>
+                      <td class="text-center text-success fw-bold"><i class="bi bi-check-lg"></i></td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-primary fw-bold"><i class="bi bi-check-lg"></i></td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-end fw-semibold">32 m²/phòng</td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-muted">—</td>
+                    </tr>
+                    <tr class="row-cap-xa text-muted">
+                      <td class="text-center">6</td>
+                      <td>Công viên, quảng trường, điểm vui chơi giải trí khác</td>
+                      <td class="text-center">Công trình</td>
+                      <td class="text-center">00</td>
+                      <td class="text-center">—</td>
+                      <td class="text-center">—</td>
+                      <td class="text-center">—</td>
+                      <td class="text-center">—</td>
+                      <td class="text-center">—</td>
+                      <td class="text-center">—</td>
+                      <td class="text-end">—</td>
+                      <td class="text-center">—</td>
+                      <td class="text-center">—</td>
+                    </tr>
+
+                    <!-- NHÓM II: CẤP ẤP -->
+                    <tr class="table-info fw-bold row-cap-ap">
+                      <td class="text-center">II</td>
+                      <td colspan="12" class="text-dark">THIẾT CHẾ VĂN HÓA, THỂ THAO ẤP, KHÓM, KHU (Tổng: 12 công trình)</td>
+                    </tr>
+                    <tr class="row-cap-ap text-muted">
+                      <td class="text-center">1</td>
+                      <td>Nhà văn hóa</td>
+                      <td class="text-center">Công trình</td>
+                      <td class="text-center">00</td>
+                      <td class="text-center">—</td>
+                      <td class="text-center">—</td>
+                      <td class="text-center">—</td>
+                      <td class="text-center">—</td>
+                      <td class="text-center">—</td>
+                      <td class="text-center">—</td>
+                      <td class="text-end">—</td>
+                      <td class="text-center">—</td>
+                      <td class="text-center">—</td>
+                    </tr>
+                    <tr class="row-cap-ap">
+                      <td class="text-center fw-bold">2</td>
+                      <td class="fw-semibold">Khu thể thao / sân tập luyện thể thao</td>
+                      <td class="text-center">Công trình</td>
+                      <td class="text-center fw-bold text-primary">06</td>
+                      <td class="text-center text-success fw-bold"><i class="bi bi-check-lg"></i></td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-end fw-semibold">694,326 m²</td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-muted">—</td>
+                    </tr>
+                    <tr class="row-cap-ap">
+                      <td class="text-center fw-bold">3</td>
+                      <td class="fw-semibold">Nhà văn hóa - Khu thể thao</td>
+                      <td class="text-center">Công trình</td>
+                      <td class="text-center fw-bold text-primary">03</td>
+                      <td class="text-center text-success fw-bold"><i class="bi bi-check-lg"></i></td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-end fw-semibold">4.459 m²</td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-muted">—</td>
+                    </tr>
+                    <tr class="row-cap-ap text-muted">
+                      <td class="text-center">4</td>
+                      <td>Công trình / điểm sinh hoạt văn hóa, thể thao khác</td>
+                      <td class="text-center">Công trình</td>
+                      <td class="text-center">00</td>
+                      <td class="text-center">—</td>
+                      <td class="text-center">—</td>
+                      <td class="text-center">—</td>
+                      <td class="text-center">—</td>
+                      <td class="text-center">—</td>
+                      <td class="text-center">—</td>
+                      <td class="text-end">—</td>
+                      <td class="text-center">—</td>
+                      <td class="text-center">—</td>
+                    </tr>
+                    <tr class="row-cap-ap">
+                      <td class="text-center fw-bold">5</td>
+                      <td class="fw-semibold">Phòng đọc sách / thư viện tư nhân...</td>
+                      <td class="text-center">Công trình</td>
+                      <td class="text-center fw-bold text-primary">03</td>
+                      <td class="text-center text-success fw-bold"><i class="bi bi-check-lg"></i></td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-end fw-semibold">96 m²</td>
+                      <td class="text-center text-muted">—</td>
+                      <td class="text-center text-muted">—</td>
+                    </tr>
+                    <tr class="row-cap-ap text-muted">
+                      <td class="text-center">6</td>
+                      <td>Công viên, điểm vui chơi giải trí khác</td>
+                      <td class="text-center">Công trình</td>
+                      <td class="text-center">00</td>
+                      <td class="text-center">—</td>
+                      <td class="text-center">—</td>
+                      <td class="text-center">—</td>
+                      <td class="text-center">—</td>
+                      <td class="text-center">—</td>
+                      <td class="text-center">—</td>
+                      <td class="text-end">—</td>
+                      <td class="text-center">—</td>
+                      <td class="text-center">—</td>
+                    </tr>
+                  </tbody>
+                  <tfoot class="table-light fw-bold">
+                    <tr class="text-center">
+                      <td colspan="3" class="text-start ps-3 text-primary">TỔNG CỘNG TOÀN XÃ TÂN LONG HỘI</td>
+                      <td class="text-danger fs-6">24</td>
+                      <td class="text-success">24 (100%)</td>
+                      <td>0</td>
+                      <td class="text-primary">12 (Cấp xã)</td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td>0</td>
+                      <td class="text-end text-dark">~18.082,54 m²</td>
+                      <td>—</td>
+                      <td>—</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+
+            <!-- SCRIPT TỰ ĐỘNG VẼ BIỂU ĐỒ & LỌC BẢNG MỤC 11 -->
+            <script>
+              (function() {
+                let chartsThietCheDone = false;
+
+                function renderThietCheCharts() {
+                  if (chartsThietCheDone || typeof Chart === 'undefined') return;
+
+                  // 1. Biểu đồ Donut cơ cấu cấp xã & cấp ấp
+                  const c1 = document.getElementById('chartThietCheDonut');
+                  if (c1) {
+                    new Chart(c1, {
+                      type: 'doughnut',
+                      data: {
+                        labels: ['Thiết chế cấp xã (12)', 'Thiết chế cấp ấp (12)'],
+                        datasets: [{
+                          data: [12, 12],
+                          backgroundColor: ['#db2777', '#0284c7'],
+                          borderWidth: 0
+                        }]
+                      },
+                      options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '70%',
+                        plugins: { legend: { display: false } }
+                      }
+                    });
+                  }
+
+                  // 2. Biểu đồ cột ngang 8 loại hình thiết chế hiện có
+                  const c2 = document.getElementById('chartThietCheBar');
+                  if (c2) {
+                    new Chart(c2, {
+                      type: 'bar',
+                      data: {
+                        labels: [
+                          'Khu thể thao / sân tập (Ấp)',
+                          'Phòng chức năng TTVH-TT (Xã)',
+                          'Sân vận động / sân tập (Xã)',
+                          'Nhà văn hóa - Khu thể thao (Ấp)',
+                          'Phòng đọc sách / TV tư nhân (Ấp)',
+                          'Công trình VHTT khác (Xã)',
+                          'Trung tâm VH-TT cấp xã',
+                          'Thư viện công cộng cấp xã'
+                        ],
+                        datasets: [{
+                          label: 'Số lượng công trình',
+                          data: [6, 5, 3, 3, 3, 2, 1, 1],
+                          backgroundColor: [
+                            '#0284c7', '#db2777', '#db2777', '#0284c7',
+                            '#0284c7', '#db2777', '#db2777', '#db2777'
+                          ],
+                          borderRadius: 4
+                        }]
+                      },
+                      options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                          x: { beginAtZero: true, max: 7, ticks: { stepSize: 1 } },
+                          y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+                        }
+                      }
+                    });
+                  }
+
+                  chartsThietCheDone = true;
+                }
+
+                setInterval(function() {
+                  const panel = document.getElementById('view-11');
+                  if (panel && !chartsThietCheDone) {
+                    const isVisible = panel.classList.contains('active') || 
+                                      panel.style.display === 'block' || 
+                                      window.getComputedStyle(panel).display !== 'none';
+                    if (isVisible) {
+                      renderThietCheCharts();
+                    }
+                  }
+                }, 300);
+              })();
+
+              function filterThietCheTable() {
+                const val = document.getElementById('filterCapThietChe').value;
+                const rowsXa = document.querySelectorAll('.row-cap-xa');
+                const rowsAp = document.querySelectorAll('.row-cap-ap');
+
+                rowsXa.forEach(r => r.style.display = (val === 'all' || val === 'xa') ? '' : 'none');
+                rowsAp.forEach(r => r.style.display = (val === 'all' || val === 'ap') ? '' : 'none');
+              }
             </script>
 
           </div>
